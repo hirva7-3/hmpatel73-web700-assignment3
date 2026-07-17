@@ -142,8 +142,8 @@ app.get("/api/products", async (req, res) => {
 });
 
 app.use((req, res) => {
-  res.status(404).json({
-    success: false,
+  res.status(404).render("error", {
+    status: 404,
     message: "Route not found."
   });
 });
@@ -161,4 +161,9 @@ async function startServer() {
   }
 }
 
-startServer();
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = app;
+
