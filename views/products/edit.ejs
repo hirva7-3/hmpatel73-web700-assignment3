@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit <%= product.name %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <main class="container">
+    <h1>Edit Product</h1>
+
+    <!-- Display validation errors -->
+    <% if (errors.length > 0) { %>
+      <div class="errors">
+        <ul>
+          <% errors.forEach(error => { %>
+            <li><%= error %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/products/<%= product.id %>/update" method="POST">
+
+      <label for="name">Name</label>
+      <input 
+        type="text" 
+        id="name" 
+        name="name" 
+        value="<%= product.name %>"
+        required
+      >
+
+      <label for="category">Category</label>
+      <input 
+        type="text" 
+        id="category" 
+        name="category" 
+        value="<%= product.category %>"
+        required
+      >
+
+      <label for="brand">Brand</label>
+      <input 
+        type="text" 
+        id="brand" 
+        name="brand" 
+        value="<%= product.brand || '' %>"
+      >
+
+      <label for="price">Price</label>
+      <input 
+        type="number" 
+        step="0.01"
+        id="price" 
+        name="price" 
+        value="<%= product.price %>"
+        required
+      >
+
+      <label for="stockQuantity">Stock Quantity</label>
+      <input 
+        type="number" 
+        id="stockQuantity" 
+        name="stockQuantity" 
+        value="<%= product.stockQuantity %>"
+        required
+      >
+
+      <label>
+        <input 
+          type="checkbox" 
+          name="available"
+          <%= product.available ? "checked" : "" %>
+        >
+        Available
+      </label>
+
+      <button type="submit">Update Product</button>
+    </form>
+
+    <p><a href="/products/<%= product.id %>">Back to Details</a></p>
+    <p><a href="/products">Back to Product List</a></p>
+  </main>
+</body>
+</html>
