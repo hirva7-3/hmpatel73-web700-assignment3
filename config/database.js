@@ -1,5 +1,5 @@
 const { Sequelize } = require("sequelize");
-
+const pg = require("pg");
 const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
@@ -11,6 +11,7 @@ const sequelize = new Sequelize(connectionString, {
   logging: false,
   dialectOptions: {
     ssl: {
+      dialectModule: pg,
       require: true,
       rejectUnauthorized: false
     }
